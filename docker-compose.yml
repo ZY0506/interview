@@ -5,17 +5,14 @@ services:
       dockerfile: server.Dockerfile
     container_name: fp-server
     hostname: fp-server
-    # 不暴露端口到宿主机，仅内部网络访问，增强安全性
-    # ports:
-    #   - "8080:8080"
+    # 暴露端口以支持外部调用（如 curl、client 本地运行），
+    # Server→Client 调用走 Docker 内部网络不受影响。
+    ports:
+      - "127.0.0.1:8080:8080"
     networks:
       - fingerprint-net
-    healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
-      interval: 5s
-      timeout: 3s
-      retries: 3
-      start_period: 5s
+    # 使用 Dockerfile 中定义的 HEALTHCHECK（/server -healthcheck），
+    # 适配 distroless 镜像（无 wget/curl）。
     read_only: true
     security_opt:
       - no-new-privileges:true

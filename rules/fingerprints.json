@@ -53,8 +53,8 @@
   {
     "protocol": "MySQL",
     "product": "MySQL",
-    "version_extract": "\n([\\d.]+)\\x00",
-    "pattern": "\\x00\\x00\\x00\\x0a",
+    "version_extract": "\\x0a([\\d.]+)\\x00",
+    "pattern": "\\x0a[\\d.]+\\x00",
     "confidence": 0.9,
     "priority": 10
   },

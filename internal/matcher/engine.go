@@ -136,7 +136,7 @@ func matchByPort(port int, banner string) string {
 	switch {
 	case port == 22 && strings.Contains(banner, "SSH"):
 		return "SSH"
-	case port == 3306 && strings.Contains(banner, "\x00"):
+	case port == 3306 && strings.Contains(banner, "\x0a"):
 		return "MySQL"
 	case port == 6379:
 		return "Redis"
