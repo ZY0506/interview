@@ -1,0 +1,61 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: server.Dockerfile
+    container_name: fp-server
+    hostname: fp-server
+    # 不暴露端口到宿主机，仅内部网络访问，增强安全性
+    # ports:
+    #   - "8080:8080"
+    networks:
+      - fingerprint-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  client:
+    build:
+      context: .
+      dockerfile: client.Dockerfile
+    container_name: fp-client
+    networks:
+      - fingerprint-net
+    depends_on:
+      server:
+        condition: service_healthy
+    volumes:
+      - ./example_data:/data:ro
+    command: ["-server", "http://fp-server:8080", "-input", "/data/input.json"]
+    profiles:
+      - manual
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  fingerprint-net:
+    name: fingerprint-net
+    driver: bridge
+    internal: false

@@ -1,0 +1,105 @@
+[
+  {
+    "protocol": "SSH",
+    "product": "OpenSSH",
+    "version_extract": "OpenSSH_([\\d.]+p?[\\d]?)",
+    "os_extract": "OpenSSH_[\\d.]+p?[\\d]?\\s+([\\w]+)",
+    "pattern": "^SSH-2\\.0-OpenSSH",
+    "confidence": 0.95,
+    "priority": 10
+  },
+  {
+    "protocol": "SSH",
+    "product": "OpenSSH",
+    "version_extract": "OpenSSH_([\\d.]+p?[\\d]?)",
+    "os_extract": "OpenSSH_[\\d.]+p?[\\d]?\\s+([\\w]+)",
+    "pattern": "^SSH-1\\.99-OpenSSH",
+    "confidence": 0.9,
+    "priority": 10
+  },
+  {
+    "protocol": "HTTP",
+    "product": "nginx",
+    "version_extract": "nginx/([\\d.]+)",
+    "pattern": "Server: nginx/",
+    "confidence": 0.9,
+    "priority": 10
+  },
+  {
+    "protocol": "HTTP",
+    "product": "Apache",
+    "version_extract": "Apache/([\\d.]+)",
+    "os_extract": "Apache/[\\d.]+\\s+\\(([^)]+)\\)",
+    "pattern": "Server: Apache/",
+    "confidence": 0.9,
+    "priority": 10
+  },
+  {
+    "protocol": "HTTP",
+    "product": "Jetty",
+    "version_extract": "Jetty/([\\d.]+)",
+    "pattern": "Server: Jetty/",
+    "confidence": 0.85,
+    "priority": 10
+  },
+  {
+    "protocol": "HTTP",
+    "product": "Microsoft-IIS",
+    "version_extract": "Microsoft-IIS/([\\d.]+)",
+    "pattern": "Server: Microsoft-IIS/",
+    "confidence": 0.9,
+    "priority": 10
+  },
+  {
+    "protocol": "MySQL",
+    "product": "MySQL",
+    "version_extract": "\n([\\d.]+)\\x00",
+    "pattern": "\\x00\\x00\\x00\\x0a",
+    "confidence": 0.9,
+    "priority": 10
+  },
+  {
+    "protocol": "Redis",
+    "product": "Redis",
+    "pattern": "^-ERR",
+    "confidence": 0.7,
+    "priority": 10
+  },
+  {
+    "protocol": "Redis",
+    "product": "Redis",
+    "pattern": "^\\+PONG",
+    "confidence": 0.7,
+    "priority": 10
+  },
+  {
+    "protocol": "Redis",
+    "product": "Redis",
+    "pattern": "-NOAUTH",
+    "confidence": 0.7,
+    "priority": 10
+  },
+  {
+    "protocol": "FTP",
+    "product": "ProFTPD",
+    "version_extract": "ProFTPD ([\\d.]+)",
+    "pattern": "220 ProFTPD",
+    "confidence": 0.9,
+    "priority": 10
+  },
+  {
+    "protocol": "FTP",
+    "product": "vsFTPd",
+    "version_extract": "vsFTPd ([\\d.]+)",
+    "pattern": "220 \\(vsFTPd",
+    "confidence": 0.9,
+    "priority": 10
+  },
+  {
+    "protocol": "FTP",
+    "product": "Pure-FTPd",
+    "pattern": "Pure-FTPd",
+    "confidence": 0.8,
+    "priority": 10
+  }
+]
